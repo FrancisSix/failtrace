@@ -1,5 +1,0 @@
-{
-  "description": "Raw tx has two outputs but only one outputs_data item, plus no resolved inputs.",
-  "expectedFindings": ["outputs-data-length-mismatch", "raw-transaction-lacks-resolved-inputs"],
-  "expectedGroups": []
-}

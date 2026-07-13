@@ -1,13 +1,15 @@
 {
-  "name": "ckb-failtrace-prototype",
+  "name": "fiber-scope",
   "version": "0.1.0",
-  "description": "Prototype failed transaction explainer for Nervos CKB.",
+  "description": "Fiber Network node diagnostics, route readiness, and liquidity rebalance prototype.",
   "type": "module",
   "bin": {
-    "ckb-failtrace": "./src/cli.js"
+    "fiber-scope": "./src/cli.js"
   },
   "scripts": {
-    "failtrace": "node ./src/cli.js",
+    "fiber-scope": "node ./src/cli.js",
+    "dashboard": "node ./scripts/serve.js",
+    "start": "node ./scripts/serve.js",
     "test": "node --test",
     "verify": "node ./scripts/verify.js"
   },

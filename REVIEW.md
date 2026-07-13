@@ -1,6 +1,6 @@
 # Review Checklist
 
-Use this file when sharing the prototype for Spark review.
+Use this when preparing the FiberScope hackathon submission.
 
 ## One-command Verification
 
@@ -10,36 +10,42 @@ npm run verify
 
 Expected result:
 
-- 8 tests pass.
-- Fixture list prints 5 fixtures.
-- The xUDT fixture reports `FT-XUDT-AMOUNT-001`.
-- The generated debugger commands include `input.0.lock` and `input.0.type`.
-- The Markdown report contains a script group table and finding fingerprint.
+- 10 tests pass.
+- Fixture list prints 4 Fiber node snapshots.
+- The unbalanced fixture reports `FS-LIQUIDITY-OUTBOUND-LOW-001`.
+- The route dry-run fixture reports `FS-ROUTE-DRYRUN-FAILED-001`.
+- The RPC collector test follows `last_cursor` pagination for graph data.
+- The generated report is written to `docs/demo-report.md`.
+- The generated diff is written to `docs/demo-diff.md`.
 
-## Manual Checks
+## Manual Demo
 
 ```bash
-npm run failtrace -- explain --tx fixtures/capacity-too-low/full-tx.json
-npm run failtrace -- explain --tx fixtures/secp-missing-witness/full-tx.json
-npm run failtrace -- explain --tx fixtures/raw-outputs-data-mismatch/full-tx.json
-npm run failtrace -- explain --tx fixtures/capacity-too-low/full-tx.json --group output[0].lock
+npm run fiber-scope -- inspect --snapshot fixtures/unbalanced-route-failure.json
+npm run fiber-scope -- inspect --snapshot fixtures/auth-permission-error.json
+npm run fiber-scope -- report --snapshot fixtures/unbalanced-route-failure.json --out docs/demo-report.md
+npm run fiber-scope -- diff --before fixtures/no-peers-no-graph.json --after fixtures/unbalanced-route-failure.json --out docs/demo-diff.md
+npm run dashboard
 ```
 
-Expected findings:
+Dashboard URL:
 
-- `capacity-too-low`: `output-0-capacity-too-low`
-- `secp-missing-witness`: `missing-witness-input[0].lock`
-- `raw-outputs-data-mismatch`: `outputs-data-length-mismatch`, `raw-transaction-lacks-resolved-inputs`
-- `--group output[0].lock`: `output-lock-not-executed`
+```text
+http://127.0.0.1:4173/
+```
 
 ## Reviewer Framing
 
-This prototype proves the core product shape:
+FiberScope is an infrastructure diagnostic cockpit for Fiber Network operators.
 
-- CKB transaction artifacts in.
-- Executable script groups out.
-- Exact debugger commands out.
-- Deterministic failure fingerprints out.
-- Fixture-backed expected diagnoses out.
+It proves:
 
-It intentionally does not yet run live RPC dumping or native `ckb-debugger`.
+- FNN RPC snapshots can be turned into stable, reviewable findings.
+- Route dry-run failures can be separated from peer, gossip, liquidity, and auth issues.
+- Before/after snapshots can show peer, graph, and liquidity progress after node setup.
+- Circular self-payment rebalance candidates can be generated before sending funds.
+- The same analysis can be consumed from CLI, Markdown report, and dashboard.
+
+Primary hackathon track: Diagnostics & Visualization.
+
+Secondary tracks: Routing & Liquidity, SDKs & Developer Tools.

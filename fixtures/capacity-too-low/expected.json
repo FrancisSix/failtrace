@@ -1,5 +1,0 @@
-{
-  "description": "Output capacity is obviously below estimated occupied capacity.",
-  "expectedFindings": ["output-0-capacity-too-low"],
-  "expectedGroups": ["input[0].lock"]
-}

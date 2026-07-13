@@ -1,4 +1,6 @@
 node_modules/
-npm-debug.log*
-failtrace-report.md
+*.log
+*.tmp
+reports/
+snapshots/
 .DS_Store

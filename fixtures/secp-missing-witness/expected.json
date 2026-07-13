@@ -1,0 +1,5 @@
+{
+  "description": "Known secp lock group has an empty witness at the first group input.",
+  "expectedFindings": ["missing-witness-input[0].lock"],
+  "expectedGroups": ["input[0].lock"]
+}

@@ -1,0 +1,38 @@
+{
+  "version": "0x0",
+  "cell_deps": [],
+  "header_deps": [],
+  "inputs": [
+    {
+      "previous_output": {
+        "tx_hash": "0x7777777777777777777777777777777777777777777777777777777777777777",
+        "index": "0x0"
+      },
+      "since": "0x0"
+    }
+  ],
+  "outputs": [
+    {
+      "capacity": "0x2540be400",
+      "lock": {
+        "code_hash": "0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8",
+        "hash_type": "type",
+        "args": "0x1111111111111111111111111111111111111111"
+      },
+      "type": null
+    },
+    {
+      "capacity": "0x2540be400",
+      "lock": {
+        "code_hash": "0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8",
+        "hash_type": "type",
+        "args": "0x2222222222222222222222222222222222222222"
+      },
+      "type": null
+    }
+  ],
+  "outputs_data": [
+    "0x"
+  ],
+  "witnesses": []
+}

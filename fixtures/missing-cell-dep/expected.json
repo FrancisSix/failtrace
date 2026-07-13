@@ -1,0 +1,5 @@
+{
+  "description": "Executable input lock exists, but the transaction has no cell_deps.",
+  "expectedFindings": ["missing-cell-deps"],
+  "expectedGroups": ["input[0].lock"]
+}

@@ -1,0 +1,4 @@
+node_modules/
+npm-debug.log*
+failtrace-report.md
+.DS_Store

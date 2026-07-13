@@ -1,0 +1,5 @@
+{
+  "description": "xUDT group has 100 input tokens and 120 output tokens.",
+  "expectedFindings": ["xudt-amount-underflow"],
+  "expectedGroups": ["input[0].lock", "input[0].type"]
+}

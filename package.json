@@ -1,0 +1,18 @@
+{
+  "name": "ckb-failtrace-prototype",
+  "version": "0.1.0",
+  "description": "Prototype failed transaction explainer for Nervos CKB.",
+  "type": "module",
+  "bin": {
+    "ckb-failtrace": "./src/cli.js"
+  },
+  "scripts": {
+    "failtrace": "node ./src/cli.js",
+    "test": "node --test",
+    "verify": "node ./scripts/verify.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
